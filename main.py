@@ -1,10 +1,15 @@
 import sys
 from uuid import uuid4
+from dotenv import load_dotenv
 
 from langchain_core.messages import HumanMessage
 
 from agent.state import AgentState
 from agent.graph import agent_graph
+from observability import trace_agent_run, log_classification, log_jira_creation, log_slack_posting, log_error
+
+# Load environment variables
+load_dotenv()
 
 
 def initialize_state(ticket_text: str) -> dict:
@@ -112,6 +117,7 @@ def display_results(state: AgentState):
     print("\n" + "=" * 70)
 
 
+@trace_agent_run
 def run_agent(ticket_text: str):
     print(f"\nProcessing ticket...\n")
     
@@ -124,11 +130,42 @@ def run_agent(ticket_text: str):
         
         final_state["final_status"] = "completed"
         
+        # Log classification
+        if final_state.get("classified"):
+            # print("[DEBUG] Logging classification...")
+            log_classification(
+                ticket_id=final_state["ticket_id"],
+                category=final_state.get("category", "unknown"),
+                urgent=final_state.get("urgent", False),
+                sensitive=final_state.get("sensitive", False),
+                team=final_state.get("team", "unassigned")
+            )
+        
+        # Log Jira creation
+        if final_state.get("classified"):
+            # print("[DEBUG] Logging Jira creation...")
+            log_jira_creation(
+                ticket_id=final_state["ticket_id"],
+                issue_id=final_state.get("jira_issue_id"),
+                success=final_state.get("jira_created", False)
+            )
+        
+        # Log Slack posting
+        if final_state.get("slack_posted"):
+            # print("[DEBUG] Logging Slack posting...")
+            log_slack_posting(
+                ticket_id=final_state["ticket_id"],
+                channel="#support-review",
+                success=True
+            )
+        
+        print("[DEBUG] About to return from run_agent...")
         return final_state
     
     except Exception as e:
         state["final_status"] = "failed"
         state["error"] = str(e)
+        log_error(state["ticket_id"], str(e), "agent_execution")
         return state
 
 
@@ -161,3 +198,10 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+
+# Dashboard is loading slowly.
+# I was charged twice.
+# My account was locked.
+# I can't log in to my account.
+# Production server is down.

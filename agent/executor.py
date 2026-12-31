@@ -293,6 +293,9 @@ def tool_executor_node(state: AgentState) -> dict:
             elif tool_name == "post_to_slack":
                 tool_result = execute_post_to_slack(state)
             
+            print("=======================================")
+            print(f"tool result: {tool_result}")
+            
             # Merge tool execution results into state_updates
             for key, value in tool_result.items():
                 if key == "tool_call_log":
