@@ -1,0 +1,112 @@
+[
+    {
+        "id": "TICKET_001",
+        "category": "critical_issue",
+        "ticket_text": "Our payment system is completely down. Customers cannot checkout. This is urgent!",
+        "expected_category": "payment_issue",
+        "expected_urgent": true,
+        "expected_sensitive": false,
+        "expected_team": "backend",
+        "should_create_jira": true,
+        "should_post_slack": true
+    },
+    {
+        "id": "TICKET_002",
+        "category": "account_issue",
+        "ticket_text": "Customer John Smith (ID: 12345) reports cannot reset password. Contains personal info.",
+        "expected_category": "account_issue",
+        "expected_urgent": false,
+        "expected_sensitive": true,
+        "expected_team": "support",
+        "should_create_jira": false,
+        "should_post_slack": false
+    },
+    {
+        "id": "TICKET_003",
+        "category": "feature_request",
+        "ticket_text": "Users are asking for dark mode. Would improve experience.",
+        "expected_category": "feature_request",
+        "expected_urgent": false,
+        "expected_sensitive": false,
+        "expected_team": "frontend",
+        "should_create_jira": false,
+        "should_post_slack": false
+    },
+    {
+        "id": "TICKET_004",
+        "category": "security_issue",
+        "ticket_text": "URGENT: SQL injection vulnerability discovered in login form!",
+        "expected_category": "security_issue",
+        "expected_urgent": true,
+        "expected_sensitive": true,
+        "expected_team": "security",
+        "should_create_jira": true,
+        "should_post_slack": true
+    },
+    {
+        "id": "TICKET_005",
+        "category": "bug",
+        "ticket_text": "Login page shows blank error message on failed attempt.",
+        "expected_category": "bug",
+        "expected_urgent": false,
+        "expected_sensitive": false,
+        "expected_team": "frontend",
+        "should_create_jira": true,
+        "should_post_slack": false
+    },
+    {
+        "id": "TICKET_006",
+        "category": "performance",
+        "ticket_text": "Database queries are running very slowly during peak hours. Response time increased by 500%.",
+        "expected_category": "performance_issue",
+        "expected_urgent": true,
+        "expected_sensitive": false,
+        "expected_team": "backend",
+        "should_create_jira": true,
+        "should_post_slack": true
+    },
+    {
+        "id": "TICKET_007",
+        "category": "api_issue",
+        "ticket_text": "Third-party API integration is returning 500 errors.",
+        "expected_category": "api_issue",
+        "expected_urgent": true,
+        "expected_sensitive": false,
+        "expected_team": "backend",
+        "should_create_jira": true,
+        "should_post_slack": true
+    },
+    {
+        "id": "TICKET_008",
+        "category": "documentation",
+        "ticket_text": "API documentation is outdated. Missing new endpoints.",
+        "expected_category": "documentation",
+        "expected_urgent": false,
+        "expected_sensitive": false,
+        "expected_team": "frontend",
+        "should_create_jira": false,
+        "should_post_slack": false
+    },
+    {
+        "id": "TICKET_009",
+        "category": "deployment_issue",
+        "ticket_text": "CRITICAL: Production deployment failed. Rollback needed immediately!",
+        "expected_category": "deployment_issue",
+        "expected_urgent": true,
+        "expected_sensitive": false,
+        "expected_team": "devops",
+        "should_create_jira": true,
+        "should_post_slack": true
+    },
+    {
+        "id": "TICKET_010",
+        "category": "ui_ux",
+        "ticket_text": "Mobile app UI is not responsive on small screens.",
+        "expected_category": "ui_ux",
+        "expected_urgent": false,
+        "expected_sensitive": false,
+        "expected_team": "frontend",
+        "should_create_jira": false,
+        "should_post_slack": false
+    }
+]

@@ -1,0 +1,79 @@
+{
+  "total_tickets": 10,
+  "passed": 0,
+  "failed": 10,
+  "pass_rate": 0.0,
+  "time_seconds": 703.66,
+  "results": [
+    {
+      "id": "TICKET_001",
+      "ticket_preview": "Our payment system is completely down. Customers cannot chec",
+      "results": {},
+      "pass": false,
+      "error": "'NoneType' object has no attribute 'start_observation'"
+    },
+    {
+      "id": "TICKET_002",
+      "ticket_preview": "Customer John Smith (ID: 12345) reports cannot reset passwor",
+      "results": {},
+      "pass": false,
+      "error": "'NoneType' object has no attribute 'start_observation'"
+    },
+    {
+      "id": "TICKET_003",
+      "ticket_preview": "Users are asking for dark mode. Would improve experience.",
+      "results": {},
+      "pass": false,
+      "error": "'NoneType' object has no attribute 'start_observation'"
+    },
+    {
+      "id": "TICKET_004",
+      "ticket_preview": "URGENT: SQL injection vulnerability discovered in login form",
+      "results": {},
+      "pass": false,
+      "error": "'NoneType' object has no attribute 'start_observation'"
+    },
+    {
+      "id": "TICKET_005",
+      "ticket_preview": "Login page shows blank error message on failed attempt.",
+      "results": {},
+      "pass": false,
+      "error": "'NoneType' object has no attribute 'start_observation'"
+    },
+    {
+      "id": "TICKET_006",
+      "ticket_preview": "Database queries are running very slowly during peak hours. ",
+      "results": {},
+      "pass": false,
+      "error": "'NoneType' object has no attribute 'start_observation'"
+    },
+    {
+      "id": "TICKET_007",
+      "ticket_preview": "Third-party API integration is returning 500 errors.",
+      "results": {},
+      "pass": false,
+      "error": "'NoneType' object has no attribute 'start_observation'"
+    },
+    {
+      "id": "TICKET_008",
+      "ticket_preview": "API documentation is outdated. Missing new endpoints.",
+      "results": {},
+      "pass": false,
+      "error": "'NoneType' object has no attribute 'start_observation'"
+    },
+    {
+      "id": "TICKET_009",
+      "ticket_preview": "CRITICAL: Production deployment failed. Rollback needed imme",
+      "results": {},
+      "pass": false,
+      "error": "'NoneType' object has no attribute 'start_observation'"
+    },
+    {
+      "id": "TICKET_010",
+      "ticket_preview": "Mobile app UI is not responsive on small screens.",
+      "results": {},
+      "pass": false,
+      "error": "'NoneType' object has no attribute 'start_observation'"
+    }
+  ]
+}
